@@ -1,0 +1,33 @@
+{% extends 'polls/base.html' %}
+
+{% block content %}
+
+<h2>Lista de Categorias</h2>
+
+<br>
+
+<a href="/polls/categories/create/">
+    <button>Nova Categoria</button>
+</a>
+
+<br><br>
+
+{% for category in categories %}
+
+<div class="card">
+
+    <h3>{{ category.name }}</h3>
+
+    <a href="/polls/categories/update/{{ category.id }}/">
+        <button>Editar</button>
+    </a>
+
+    <a href="/polls/categories/delete/{{ category.id }}/">
+        <button>Excluir</button>
+    </a>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

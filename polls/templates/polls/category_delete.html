@@ -1,0 +1,22 @@
+{% extends 'polls/base.html' %}
+
+{% block content %}
+
+<h2>Excluir Categoria</h2>
+
+<p>
+    Tem certeza que deseja excluir
+    "{{ category.name }}"?
+</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Sim, excluir
+    </button>
+
+</form>
+
+{% endblock %}

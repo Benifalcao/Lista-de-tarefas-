@@ -1,0 +1,53 @@
+{% extends 'polls/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 pt-4">
+    <h2>Lista de Tarefas</h2>
+    <a href="{% url 'task_create' %}" class="btn btn-primary" style="background-color: #bd5d38; border-color: #bd5d38;">
+        <i class="fas fa-plus me-2"></i>Nova Tarefa
+    </a>
+</div>
+
+<div class="row">
+    {% for task in tasks %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 shadow-sm" style="border-left: 5px solid #bd5d38; background: white;">
+                <div class="card-body d-flex flex-column" style="padding: 20px;">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h4 class="card-title text-dark mb-0 fw-bold">{{ task.title }}</h4>
+                        <span class="badge bg-secondary p-2">{{ task.category.name }}</span>
+                    </div>
+                    
+                    <p class="card-text text-muted flex-grow-1 my-3">
+                        {{ task.description }}
+                    </p>
+                    
+                    <div class="mb-3">
+                        {% for tag in task.tags.all %}
+                            <span class="badge bg-light text-primary border border-primary p-2 me-1">#{{ tag.name }}</span>
+                        {% empty %}
+                            <small class="text-muted">Sem tags</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="p-3 bg-light rounded mb-3" style="font-size: 0.9rem; border: 1px solid #e3e3e3;">
+                        <div class="mb-1"><strong>⚠️ Prioridade:</strong> {{ task.taskdetail.priority }}</div>
+                        <div><strong>📝 Nota Interna:</strong> {{ task.taskdetail.additional_notes }}</div>
+                    </div>
+
+                    <div class="mt-auto d-flex gap-2">
+                        <button class="btn btn-sm btn-outline-warning w-50">Editar</button>
+                       <a href="{% url 'task_delete' task.pk %}" class="btn btn-sm btn-outline-danger w-50">Excluir</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center" role="alert">
+                Nenhuma tarefa encontrada. Crie uma no menu lateral!
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
